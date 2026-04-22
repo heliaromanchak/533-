@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("https://i.pinimg.com/736x/cb/43/ca/cb43ca6c67dc8fdb4a1428f1278e1619.jpg") center/cover;
+font-family:-apple-system;
+}
+
+.phone{
+width:320px;
+height:650px;
+border-radius:40px;
+padding:10px;
+background:black;
+overflow:hidden;
+}
+
+.screen{
+width:100%;
+height:100%;
+border-radius:30px;
+overflow:hidden;
+position:relative;
+display:none;
+}
+
+.active{
+display:block;
+}
+
+/* HOME */
+
+.home{
+width:100%;
+height:100%;
+background:url("https://i.pinimg.com/736x/53/d8/d2/53d8d225e0c12a8eb4e00d8f11ffeb58.jpg") center/cover;
+}
+
+/* NOTIFICATION */
+
+.popup{
+position:absolute;
+bottom:-150px;
+left:15px;
+right:15px;
+background:white;
+border-radius:20px;
+padding:15px;
+display:flex;
+gap:12px;
+align-items:center;
+transition:0.5s;
+cursor:pointer;
+}
+
+.popup.show{
+bottom:40px;
+}
+
+.popup img{
+width:50px;
+height:50px;
+border-radius:50%;
+}
+
+.popup-text{
+font-size:18px;
+}
+
+/* 🔥 GIFTS tighter */
+
+.gifts{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px; /* уменьшили расстояние */
+padding:20px;
+justify-items:center;
+align-items:center;
+height:100%;
+}
+
+.gift{
+width:115px;
+cursor:pointer;
+}
+
+/* CENTER */
+
+.center{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(1.5);
+}
+
+/* SHAKE */
+
+.shake{
+animation:shake 0.4s infinite;
+}
+
+@keyframes shake{
+0%{transform:translate(-50%,-50%) rotate(0)}
+25%{transform:translate(-50%,-50%) rotate(-5deg)}
+50%{transform:translate(-50%,-50%) rotate(5deg)}
+75%{transform:translate(-50%,-50%) rotate(-5deg)}
+100%{transform:translate(-50%,-50%) rotate(0)}
+}
+
+/* PRODUCT */
+
+.product{
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.product img{
+width:220px;
+}
+
+.mem{
+display:flex;
+gap:12px;
+margin-top:20px;
+}
+
+.mem div{
+padding:12px 16px;
+border-radius:12px;
+cursor:pointer;
+background:rgba(200,200,200,0.4);
+backdrop-filter:blur(10px);
+}
+
+/* CHECK */
+
+.check{
+position:absolute;
+top:45%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:60px;
+color:limegreen;
+opacity:0;
+}
+
+.vibrate{
+animation:vibrate 0.2s infinite;
+}
+
+@keyframes vibrate{
+0%{transform:translate(0)}
+25%{transform:translate(2px,-2px)}
+50%{transform:translate(-2px,2px)}
+75%{transform:translate(2px,2px)}
+100%{transform:translate(-2px,-2px)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- SCREEN 1 -->
+
+<div class="screen active" id="s1">
+<div class="home"></div>
+
+<div class="popup" id="popup" onclick="toGifts()">
+<img src="https://i.pinimg.com/736x/be/df/fd/bedffde7fc8a53131f71bc65165cecdc.jpg">
+<div class="popup-text">
+<b>Mike</b><br>
+Have you heard about this?
+</div>
+</div>
+</div>
+
+<!-- SCREEN 2 -->
+
+<div class="screen" id="s2">
+
+<div class="gifts">
+
+<img class="gift" src="https://i.pinimg.com/736x/1a/2c/31/1a2c311caa38dfbb19099ba8293d5ab7.jpg" onclick="chooseGift(this)">
+<img class="gift" src="https://i.pinimg.com/736x/1a/2c/31/1a2c311caa38dfbb19099ba8293d5ab7.jpg" onclick="chooseGift(this)">
+<img class="gift" src="https://i.pinimg.com/736x/1a/2c/31/1a2c311caa38dfbb19099ba8293d5ab7.jpg" onclick="chooseGift(this)">
+<img class="gift" src="https://i.pinimg.com/736x/1a/2c/31/1a2c311caa38dfbb19099ba8293d5ab7.jpg" onclick="chooseGift(this)">
+
+</div>
+
+</div>
+
+<!-- SCREEN 3 -->
+
+<div class="screen" id="s3">
+
+<div class="product">
+
+<div style="position:relative;">
+<img id="phone" src="https://i.pinimg.com/736x/a9/60/f1/a960f10e7df090aeb9f2dc1cdd02c7d0.jpg">
+<div class="check" id="check">✔</div>
+</div>
+
+<div class="mem">
+<div onclick="selectMem()">215GB</div>
+<div onclick="selectMem()">512GB</div>
+<div onclick="selectMem()">1TB</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("popup").classList.add("show")
+},1000)
+
+function toGifts(){
+document.getElementById("s1").classList.remove("active")
+document.getElementById("s2").classList.add("active")
+}
+
+function chooseGift(el){
+
+document.querySelectorAll(".gift").forEach(g=>{
+if(g!==el) g.style.display="none"
+})
+
+el.classList.add("center","shake")
+
+setTimeout(()=>{
+document.getElementById("s2").classList.remove("active")
+document.getElementById("s3").classList.add("active")
+},800)
+
+}
+
+function selectMem(){
+
+let phone=document.getElementById("phone")
+
+phone.classList.add("vibrate")
+setTimeout(()=>phone.classList.remove("vibrate"),400)
+
+document.getElementById("check").style.opacity="1"
+
+confetti({
+particleCount:120,
+spread:90
+})
+
+}
+
+</script>
+
+</body>
+</html>
